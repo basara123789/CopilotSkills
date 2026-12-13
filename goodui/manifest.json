@@ -1,7 +1,18 @@
 {
   "schema_version": 1,
   "source": "https://goodui.dev/",
-  "downloaded_free_components": [],
-  "status": "not_yet_downloaded",
+  "downloaded_free_components": [
+    {
+      "name": "resource-timeline",
+      "registry_url": "https://goodui.dev/r/resource-timeline.json",
+      "files": 1
+    },
+    {
+      "name": "scheduler",
+      "registry_url": "https://goodui.dev/r/scheduler.json",
+      "files": 2
+    }
+  ],
+  "status": "contains_vendored_free_components",
   "license_notes": "Only documented free MIT registry items; Pro excluded. See goodui/README.md."
 }

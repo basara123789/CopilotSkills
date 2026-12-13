@@ -3,5 +3,10 @@
     "status": "free-verified",
     "evidence": "https://goodui.dev/docs/installation",
     "note": "Official installation documentation explicitly says every free block can be installed by full URL and uses resource-timeline as its example."
+  },
+  "scheduler": {
+    "status": "free-verified",
+    "evidence": "https://goodui.dev/legal/license",
+    "note": "License page states free blocks and the scheduler engine are MIT licensed; resource-timeline registryDependencies references https://goodui.dev/r/scheduler.json."
   }
 }

@@ -21,6 +21,8 @@ Use when asked to create or improve React/shadcn UI components or application sc
 5. Ensure keyboard accessibility, responsive layout, focus states, dark mode, RTL where needed, and `prefers-reduced-motion`.
 6. Test in the target app; note untested behavior and missing dependencies.
 
+Vendored as of 2026-12-13: `goodui/free/resource-timeline.json` and its engine `goodui/free/scheduler.json` (both MIT free). Prefer these offline copies; the external registry URL is provenance/sync source only, never a runtime step on intranet.
+
 ## Optional online acquisition
 Run `python scripts/sync_goodui_free.py --name resource-timeline` on a networked machine, then review and commit the downloaded JSON. The tool is **not** run automatically and never downloads Pro content.
 

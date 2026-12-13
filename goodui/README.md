@@ -1,21 +1,35 @@
 # GoodUI Free — offline component vault
 
-Source: https://goodui.dev/ · Installation docs: https://goodui.dev/docs/installation · License: https://goodui.dev/legal/license
+Source: https://goodui.dev/ · License: https://goodui.dev/legal/license
+Free blocks and the scheduler engine are MIT licensed (verified 2026-12-13);
+Pro blocks are excluded and must never be vendored here.
 
-This directory initially contains **no copied GoodUI components** because this runtime could not download registry JSON directly. The Copilot Skill under `.github/skills/goodui-free/` works offline as a selection/implementation policy, and can use vendored items once they have been synced.
+## Vendored free components (offline-ready)
 
-## Sync free items using an internet-enabled environment
+Synced 2026-12-13 with `scripts/sync_goodui_free.py`:
+
+- `goodui/free/resource-timeline.json` — staff/rooms day timeline with drag,
+  resize, conflicts, click-to-book. npm dependency: lucide-react.
+  shadcn registry dependencies: avatar, badge, button, card, dialog, input,
+  label (standard shadcn/ui components, expected in the target project).
+- `goodui/free/scheduler.json` — scheduler engine (slotgrid core +
+  scheduler component) that resource-timeline depends on. No npm deps.
+
+Registry JSON contains the actual source in `files[].content`; extract the
+TSX to the paths in `files[].path` (adjust `@/components/...` imports to the
+project layout). npm packages are NOT bundled: offline, use already
+installed dependencies or an internal registry.
+
+## Adding more free items (online machine only)
+
+Verify the item is listed free and MIT on goodui.dev, add it to
+`goodui/free-allowlist.json` with evidence, then:
 
 ```bash
-python scripts/sync_goodui_free.py --name resource-timeline
-```
-
-The tool accepts only names in `goodui/free-allowlist.json`; items not verified as free should not be added without checking GoodUI's current license and free listing. Downloaded JSON files include the actual component source as registry `files[].content`, but **do not include npm dependencies**.
-
-```bash
-git add goodui/free goodui/manifest.json
+python scripts/sync_goodui_free.py --name <item>
+git add goodui/free goodui/manifest.json goodui/free-allowlist.json
 git commit -m "Vendor GoodUI free registry components"
 git push
 ```
 
-Free is not necessarily dependency-free. The resulting files can be read offline by Copilot; actual execution depends on a local React, shadcn/ui, Tailwind and npm package environment. Do not include any Pro component.
+Never add Pro items, paid keys, or Pro source.
