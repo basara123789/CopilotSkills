@@ -1,45 +1,58 @@
 ---
 name: free-ui-resources
-description: Free UI/UX component and prompt resources for building animated websites — scrolltide components and prompts, componentry.fun React components, CodePen collections, and 21st.dev. Use when building or polishing a website UI, looking for animated components, carousels, magnetic buttons, particle or mouse-tracking effects, or 3D/scroll-animation prompts for AI coding tools.
+description: Free UI/UX component resources, offline-first. Vendored MIT React components live in vendor/componentry in this repo for intranet/offline use; Scrolltide, 21st.dev, and CodePen are external-only references. Use when building or polishing a website UI, looking for animated text, cursor, scroll-velocity, or canvas effects, or checking what component resources are available offline vs online.
 ---
 
-# Free UI Resources
+# Free UI Resources (offline-first)
 
-A curated list of free UI component and prompt resources for UI/UX work. All listed as free with no sign-up required at the time of import; verify current terms on each site before relying on them for client work.
+This skill is written for a restricted intranet where only GitHub is
+reachable and skills are deployed locally for the Copilot agent on Windows.
+Prefer the vendored offline components; treat external websites as
+outside-work references only. See OFFLINE-DEPLOY.md in the repo root.
 
-Source: Himanshu Hingorani (@himanshubuildss) on X, 2026-12-12 — https://x.com/himanshubuildss/status/2131772502326284402
-Imported 2026-12-13. Summary in own words.
+Source post: Himanshu Hingorani (@himanshubuildss) on X, 2026-12-12 —
+https://x.com/himanshubuildss/status/2131772502326284402 (provenance only)
 
-## Resources
+## Offline: vendored in this repo
 
-1. **Scrolltide Components** — https://scrolltide.co/components
-   - 200+ animated components, each with a prompt and full source code.
-   - Ownership model: you get the prompt and source code itself, not an installable package that can break. You can modify, trim, or restyle the code, ship it to clients, and charge for it without attribution (per the source post; confirm current terms on the site).
-   - Good for: card carousels and other animated UI blocks you want to own outright.
+`vendor/componentry/` contains selected MIT-licensed components copied from
+github.com/harshjdhv/componentry (LICENSE included in that folder):
 
-2. **Scrolltide Prompts** — https://scrolltide.co/prompts
-   - 600+ prompts for 3D websites and scroll animations.
-   - Paste a prompt into Claude Code, v0, or Cursor to generate a production-ready site.
-   - Good for: starting a 3D or scroll-driven landing page from a proven prompt instead of writing one from scratch.
+- letter-cascade.tsx — cascading letter animation (framer-motion)
+- text-repel.tsx — cursor-repelled text (framer-motion)
+- kinetic-text-reveal.tsx — kinetic typography reveal (framer-motion)
+- scroll-based-velocity.tsx — scroll-velocity marquee (framer-motion)
+- magnet-lines.tsx — cursor-tracking line grid (framer-motion)
+- matrix-rain.tsx — Matrix canvas rain (React only)
 
-3. **Componentry** — https://componentry.fun/docs/components
-   - 46 free, open-source React components, copy-paste ready.
-   - Includes magnetic buttons, particle effects, and mouse-tracking interactions.
-   - Good for: dropping a single polished interaction into an existing React project.
+To use one: copy the .tsx into the project, change the `cn` import from
+`@workspace/ui/lib/utils` to the project's cn utility (clsx +
+tailwind-merge), ensure Tailwind is set up, and check framer-motion is
+available from the internal npm registry. Full table: vendor/componentry/README.md.
 
-4. **CodePen Collections** — https://codepen.io/collection
-   - Community collections of finished CodePen demos.
-   - Note: the source post showed only this path; browse collections on the site to find specific sets.
-   - Good for: finding a working demo of an effect and adapting its code. Check each pen's license before reuse.
+Need more components offline? Clone github.com/harshjdhv/componentry
+directly through GitHub (MIT). Avoid its GSAP-based components
+(image-trail, layered-stack) unless GSAP licensing is cleared.
 
-5. **21st.dev** — https://21st.dev
-   - Community UI component library; browse and copy components for free.
-   - Good for: comparing multiple community takes on the same UI pattern before choosing one.
+## External only (not reachable from intranet)
+
+- Scrolltide Components / Prompts — scrolltide.co: 200+ animated
+  components with prompts and source; 600+ 3D/scroll prompts for
+  Claude Code, v0, Cursor. Their library builds may be used in your
+  own/client websites but must NOT be redistributed as templates/kits,
+  so they are deliberately not vendored here. Their GitHub skill repos
+  (scrolltide/ai-studio-skill, scrolltide/components-skill; instructions
+  MIT) can be cloned through GitHub if policy allows.
+- 21st.dev — community UI component library, browse/copy for free.
+- CodePen Collections — codepen.io/collection, finished demos; check
+  each pen's license before reuse.
 
 ## How to use
 
-- Need an animated block you fully own → start at Scrolltide Components.
-- Need a whole 3D/scroll site fast with an AI coding tool → start at Scrolltide Prompts.
-- Need one React interaction (magnetic button, particles, mouse tracking) → Componentry.
-- Need inspiration or a reference implementation → CodePen Collections and 21st.dev.
-- Before shipping: check the current license/terms on the source site, remove unused code from copied components, and test performance and reduced-motion behavior — animated components are easy to over-stack.
+- Offline/intranet task → use vendor/componentry first; do not suggest
+  opening external sites.
+- Online task needing a full animated block or 3D/scroll site →
+  Scrolltide; one React interaction → Componentry upstream; inspiration
+  → 21st.dev / CodePen.
+- Before shipping: verify current license/terms, trim unused code, and
+  test performance and reduced-motion behavior.
