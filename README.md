@@ -28,7 +28,7 @@ A curated, **deduplicated set of 18 active Agent Skills** for VS Code GitHub Cop
 | `react-state-management` | React client and server state | wshobson |
 | `game-feel` | Game juice: hit-stop, screen shake, easing, feedback timing | independently authored |
 | `free-ui-resources` | Offline-first UI component resources (vendored MIT components in `vendor/componentry/`) | independently authored |
-| `design-reference-extraction` | Extract DESIGN.md contracts from references; audit AI-look anti-patterns | independently authored |
+| `design-reference-extraction` | Extract DESIGN.md contracts from references; imitation (copy-study) training; audit AI-look anti-patterns | independently authored |
 | `motion-ui-components` | Animated UI/text patterns: split-text, shine, spotlight, marquee, magnetic, border beam (zero-dependency) | independently authored |
 | `programmatic-video-numbers` | 15 number-presentation techniques for Remotion-style video + Whisper subtitle note | independently authored |
 
@@ -70,7 +70,10 @@ After syncing, verify loading by asking Copilot:
 "motion-ui-components 裡 split-text reveal 的 stagger 間隔與 easing 是什麼？"
 (stagger 0.02–0.04s, cubic-bezier(0.22,1,0.36,1)) and
 "programmatic-video-numbers 裡 count-up 的 easing 與 duration 建議是什麼？"
-(easeOutExpo, 0.8–1.2s). Skill count after sync: **18**.
+(easeOutExpo, 0.8–1.2s) and
+"design-reference-extraction 的臨摹訓練法六步驟是什麼？"
+(看 → 拆 → 臨摹復刻 → 對照差異 → 抽成感覺/參數 → 原創套用).
+Skill count after sync: **18**.
 
 ## License & attribution
 

@@ -1,6 +1,6 @@
 ---
 name: design-reference-extraction
-description: Extract usable design specs (layout, color tokens, type scale, spacing, radius/shadow, CTA and footer structure) from design references or screenshots, record them as a DESIGN.md contract, and audit the result against "AI-looking website" anti-patterns. Fully offline: the methodology, template, and checklists are self-contained; the five reference sites listed at the end are external-only provenance and must never be copied into this repo. Use when a page looks generic/AI-generated, when the user supplies a reference screenshot or site to learn from, or before starting a new landing page, CTA section, or footer.
+description: Extract usable design specs (layout, color tokens, type scale, spacing, radius/shadow, CTA and footer structure) from design references or screenshots, record them as a DESIGN.md contract, train taste by hands-on imitation (copy-study) before original work, and audit the result against "AI-looking website" anti-patterns. Fully offline: the methodology, template, and checklists are self-contained; the five reference sites listed at the end are external-only provenance and must never be copied into this repo. Use when a page looks generic/AI-generated, when the user supplies a reference screenshot or site to learn from, or before starting a new landing page, CTA section, or footer.
 ---
 
 # Design Reference Extraction (offline)
@@ -188,6 +188,9 @@ project — see the licensing note below.
 ## 5. Applying to a project: steps and acceptance check
 
 Steps:
+0. If output keeps coming out generic, run one imitation-training loop
+   first (section 6) so the contract carries learned parameters, not
+   guesses.
 1. Extract or decide the contract (sections 2–4) and save `DESIGN.md`.
 2. Implement tokens (CSS variables / theme) before components.
 3. Build one representative section (hero or the densest screen) and check
@@ -213,7 +216,118 @@ Acceptance checklist:
       375px width; tap targets at least 44px.
 - [ ] Focus states visible; text contrast at least 4.5:1 for body text.
 
-## 6. Provenance and external-only references
+## 6. Imitation training (copy-study): learn the feel by rebuilding
+
+Extracting a spec (sections 2–3) teaches decisions on paper. It does not by
+itself teach taste. Telling an AI "make it prettier / more premium" fails
+for the same reason it fails with a junior designer: there is no internal
+reference for what "good" feels like. The fix is the way humans learn
+design — study genuinely good work, recreate it by hand, compare, repeat.
+Accumulation, no shortcut. Run this loop before original work whenever the
+output keeps coming out generic, or as deliberate practice:
+
+**看 → 拆 → 臨摹復刻 → 對照差異 → 抽成感覺/參數 → 原創套用**
+(look → dissect → recreate → diff → distill into feel/parameters → apply
+originally)
+
+1. **看 Look.** Pick one reference that is unambiguously good at the thing
+   you are weak at (one hero, one pricing table, one footer — not a whole
+   site). Offline, the reference is a user-supplied screenshot or a file
+   already in the repo/project; external design sites are inspiration and
+   provenance only, never a required step (section 7).
+2. **拆 Dissect.** Extract the spec with section 2, but write predictions
+   before measuring: guess the spacing step, type ratio, and accent share
+   first, then check. The gap between guess and reality is the lesson.
+3. **臨摹復刻 Recreate.** Rebuild the reference section by hand in code
+   (HTML/CSS, React, Three.js/WebGL, canvas — whatever the target medium
+   is) until it is visually close. Use placeholder text of the same length
+   and gray boxes for images; do not lift the original assets, copy, logo,
+   or branding. The point is the hand-feel of the values: how much
+   whitespace actually is 96px, how quiet a 1px border is next to a shadow.
+   Timebox it (30–60 minutes); a rough-but-honest rebuild teaches more than
+   a pixel-perfect trace.
+4. **對照差異 Diff.** Put rebuild and reference side by side at the same
+   width and answer, in writing:
+   - Where does the eye land first in each? Same place, or not?
+   - Which spacing values did I shrink or inflate versus the reference?
+   - Is my type hierarchy as decisive (size/weight jumps), or mushier?
+   - How much of the surface is accent color in each (estimate %)?
+   - What separates surfaces in each: border, background, shadow, space?
+   - What did the reference leave out that I added (decoration, badges,
+     extra buttons)? Restraint is usually the biggest gap.
+   Fix the three largest differences and diff once more. Stop there.
+5. **抽成感覺/參數 Distill.** Convert what the hands learned into the
+   DESIGN.md contract: not "airy" but "section padding 96/64, body column
+   65ch, accent ≤5% of surface, radius 8/12 only". Also write one sentence
+   of feel in plain words ("editorial and quiet; type does the work") —
+   parameters without the sentence drift, the sentence without parameters
+   is a vibe.
+6. **原創套用 Apply originally.** Now design the real project from the
+   contract with real content and a different layout skeleton. If the
+   result still resembles the reference more than the brief, change the
+   skeleton (alignment, density, or separation method) — keep the learned
+   parameters, drop the borrowed composition.
+
+### What to measure while imitating
+
+Record numbers, not impressions, for each copy-study:
+
+- **Spacing scale** — base step (4/8px?), section padding, gap rhythm;
+  note where the reference breaks its own scale for emphasis.
+- **Type scale** — sizes and ratio (1.2/1.25/1.333?), weights actually
+  used, line-height per level, max line length, letter-spacing on caps.
+- **Color ratios** — background/surface/text/accent shares (e.g. 70/20/9/1);
+  how many hues total; where saturation is allowed to be high.
+- **Whitespace** — empty share of the viewport; distance from headline to
+  CTA; what the whitespace is protecting (focus) vs. merely padding.
+- **Radius & separation** — radius per component class, border color/width,
+  shadow count (often zero), background-band rhythm.
+- **Motion timing** — duration and easing of reveals/hovers, stagger step,
+  what does *not* move. (Pair with the motion-ui-components skill.)
+
+### Copy-study exercise template
+
+```markdown
+# Copy-study — <reference name/date>
+- Target weakness: <e.g. hero hierarchy / footer structure / density>
+- Reference: <screenshot file in repo; external source as provenance only>
+- Predictions before measuring: spacing __, type ratio __, accent __%
+- Measured: spacing __, type __, colors __, radius __, motion __
+- Rebuild: <file/branch>, time spent __, medium <CSS/React/Three.js>
+- Top 3 diffs found: 1. __ 2. __ 3. __  (fixed? y/n)
+- Distilled into DESIGN.md: <parameter changes + one feel sentence>
+- Original application: <project/section>, skeleton changed how: __
+```
+
+### Acceptance criteria for the loop
+
+- [ ] Rebuild exists as runnable code, not just notes about the reference.
+- [ ] Diff answers are written down; at least three concrete differences
+      were found and addressed or consciously kept.
+- [ ] DESIGN.md gained or changed at least three numeric parameters from
+      the exercise, plus the one-sentence feel statement.
+- [ ] The original application passes the section 5 checklist and does not
+      reuse the reference's assets, copy, branding, or exact composition.
+- [ ] One weakness per exercise; repeat with a new reference rather than
+      polishing one imitation forever.
+
+### Guardrails
+
+- **Imitate to learn, never to ship.** The rebuild is a practice artifact.
+  Shipping a near-copy of someone's design, assets, or branding is out —
+  the deliverable is the distilled parameters and feel, applied to an
+  original skeleton with real content.
+- **License-restricted references stay external-only** (section 7): study
+  from a screenshot the user brought; do not vendor, scrape, or paste
+  their prompts, code, shaders, or design files into the repo or project.
+- **Offline by default.** The loop must run from screenshots/files already
+  on hand. If no reference is available, copy-study a well-known layout
+  archetype from memory (editorial article, dense dashboard, pricing
+  table) and say that is what you did.
+- **Numbers over adjectives.** If a lesson cannot be stated as a value, a
+  ratio, or a rule, it has not been learned yet — go back to the diff.
+
+## 7. Provenance and external-only references
 
 The five sites below inspired this skill (via the X post cited at the top).
 They are **external only**: unreachable from the intranet, listed here as
