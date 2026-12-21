@@ -1,6 +1,6 @@
 # CopilotSkills — Offline-first VS Code GitHub Copilot Agent Skills
 
-A curated, **deduplicated set of 19 active Agent Skills** for VS Code GitHub Copilot. All active `SKILL.md` files and their linked local Markdown references are stored under `.github/skills/` for local discovery.
+A curated, **deduplicated set of 20 active Agent Skills** for VS Code GitHub Copilot. All active `SKILL.md` files and their linked local Markdown references are stored under `.github/skills/` for local discovery.
 
 ## GoodUI Free integration
 
@@ -32,6 +32,7 @@ A curated, **deduplicated set of 19 active Agent Skills** for VS Code GitHub Cop
 | `motion-ui-components` | Animated UI/text patterns: split-text, shine, spotlight, marquee, magnetic, border beam, aurora, text-generate, moving border, 3D tilt, lamp glow, dock/bento (zero-dependency) | independently authored |
 | `programmatic-video-numbers` | 15 number-presentation techniques for Remotion-style video + Whisper subtitle note | independently authored |
 | `ai-video-director` | AI short-video directing: storyboard, character identity locking, real box-art rule, tool/cost gates, voice/subtitles | independently authored |
+| `ponytail` | Lazy senior dev mode: YAGNI ladder, smallest complete change, review/audit modes; game-feel polish exempt from cuts | DietrichGebert (MIT, vendored) |
 
 **Optional archived originals** in `vendor/` (NOT auto-loaded as skills):
 - `browser-testing-with-devtools` — requires Chrome DevTools MCP integration; do not activate without installing/configuring the corresponding MCP server.
@@ -39,7 +40,7 @@ A curated, **deduplicated set of 19 active Agent Skills** for VS Code GitHub Cop
 
 ## Use in VS Code
 
-Open this repository in VS Code and select GitHub Copilot **Agent** mode. It can discover the 19 skills from `.github/skills/`.
+Open this repository in VS Code and select GitHub Copilot **Agent** mode. It can discover the 20 skills from `.github/skills/`.
 
 For **another project**, copy the desired skill directory (including its `references/` directory, if any) into that project's `.github/skills/`. A separate repository is **not automatically available** to a different workspace.
 
@@ -53,7 +54,7 @@ These are locally stored instructions and examples. GitHub Copilot **model infer
 ## Structure
 
 ```text
-.github/skills/               # 19 active, distinct Skills
+.github/skills/               # 20 active, distinct Skills
   performance-optimization/references/optimization-patterns.md
   security-and-hardening/references/hardening-patterns.md
   python-testing-patterns/references/advanced-patterns.md
@@ -78,8 +79,12 @@ After syncing, verify loading by asking Copilot:
 (tilt ≤8deg, aurora ≤0.35, brand colors only, no purple-pink) and
 "ai-video-director 裡桌遊盒圖的硬規則是什麼？宸希髮型定版是哪個？"
 (real box art composited in post, blank box in generation, ask user if
-no official box art; 宸希 shoulder-length short hair, decided 2026-12-21).
-Skill count after sync: **19**.
+no official box art; 宸希 shoulder-length short hair, decided 2026-12-21). and
+"ponytail 的 YAGNI 階梯順序是什麼？套在遊戲手感上什麼不能砍？"
+(need to exist → already in codebase → stdlib/platform → installed
+dependency → one line → minimum code; hit-stop/squash/easing feel polish
+is a requirement, never cut, lite level for game work).
+Skill count after sync: **20**.
 
 ## License & attribution
 
@@ -87,7 +92,7 @@ The original upstream content is reproduced under the respective MIT licenses, r
 - `vendor/addyosmani/agent-skills/LICENSE`
 - `vendor/wshobson/agents/LICENSE`
 
-Original sources: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [wshobson/agents](https://github.com/wshobson/agents). `vendor/` preserves all 14 chosen upstream Skills. Their 13 active counterparts have been copied unchanged from the selected sources, plus their three identified linked reference Markdown files.
+Original sources: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [wshobson/agents](https://github.com/wshobson/agents). `ponytail` is vendored from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) under MIT (Copyright (c) 2026 DietrichGebert); the full license text is retained at the end of `.github/skills/ponytail/SKILL.md`. `vendor/` preserves all 14 chosen upstream Skills. Their 13 active counterparts have been copied unchanged from the selected sources, plus their three identified linked reference Markdown files.
 
 Other projects considered, **not copied**: [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) (MIT), [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (Apache-2.0 top level), and [anthropics/claude-quickstarts](https://github.com/anthropics/claude-quickstarts) (MIT).
 
