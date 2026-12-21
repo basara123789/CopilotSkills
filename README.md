@@ -1,6 +1,6 @@
 # CopilotSkills — Offline-first VS Code GitHub Copilot Agent Skills
 
-A curated, **deduplicated set of 18 active Agent Skills** for VS Code GitHub Copilot. All active `SKILL.md` files and their linked local Markdown references are stored under `.github/skills/` for local discovery.
+A curated, **deduplicated set of 19 active Agent Skills** for VS Code GitHub Copilot. All active `SKILL.md` files and their linked local Markdown references are stored under `.github/skills/` for local discovery.
 
 ## GoodUI Free integration
 
@@ -31,6 +31,7 @@ A curated, **deduplicated set of 18 active Agent Skills** for VS Code GitHub Cop
 | `design-reference-extraction` | Extract DESIGN.md contracts from references; imitation (copy-study) training; audit AI-look anti-patterns | independently authored |
 | `motion-ui-components` | Animated UI/text patterns: split-text, shine, spotlight, marquee, magnetic, border beam, aurora, text-generate, moving border, 3D tilt, lamp glow, dock/bento (zero-dependency) | independently authored |
 | `programmatic-video-numbers` | 15 number-presentation techniques for Remotion-style video + Whisper subtitle note | independently authored |
+| `ai-video-director` | AI short-video directing: storyboard, character identity locking, real box-art rule, tool/cost gates, voice/subtitles | independently authored |
 
 **Optional archived originals** in `vendor/` (NOT auto-loaded as skills):
 - `browser-testing-with-devtools` — requires Chrome DevTools MCP integration; do not activate without installing/configuring the corresponding MCP server.
@@ -38,7 +39,7 @@ A curated, **deduplicated set of 18 active Agent Skills** for VS Code GitHub Cop
 
 ## Use in VS Code
 
-Open this repository in VS Code and select GitHub Copilot **Agent** mode. It can discover the 18 skills from `.github/skills/`.
+Open this repository in VS Code and select GitHub Copilot **Agent** mode. It can discover the 19 skills from `.github/skills/`.
 
 For **another project**, copy the desired skill directory (including its `references/` directory, if any) into that project's `.github/skills/`. A separate repository is **not automatically available** to a different workspace.
 
@@ -52,7 +53,7 @@ These are locally stored instructions and examples. GitHub Copilot **model infer
 ## Structure
 
 ```text
-.github/skills/               # 18 active, distinct Skills
+.github/skills/               # 19 active, distinct Skills
   performance-optimization/references/optimization-patterns.md
   security-and-hardening/references/hardening-patterns.md
   python-testing-patterns/references/advanced-patterns.md
@@ -74,8 +75,11 @@ After syncing, verify loading by asking Copilot:
 "design-reference-extraction 的臨摹訓練法六步驟是什麼？"
 (看 → 拆 → 臨摹復刻 → 對照差異 → 抽成感覺/參數 → 原創套用) and
 "motion-ui-components 裡 3D card tilt 的最大傾角與 aurora 背景透明度上限是多少？"
-(tilt ≤8deg, aurora ≤0.35, brand colors only, no purple-pink).
-Skill count after sync: **18**.
+(tilt ≤8deg, aurora ≤0.35, brand colors only, no purple-pink) and
+"ai-video-director 裡桌遊盒圖的硬規則是什麼？宸希髮型定版是哪個？"
+(real box art composited in post, blank box in generation, ask user if
+no official box art; 宸希 shoulder-length short hair, decided 2026-12-21).
+Skill count after sync: **19**.
 
 ## License & attribution
 
