@@ -29,7 +29,7 @@ A curated, **deduplicated set of 18 active Agent Skills** for VS Code GitHub Cop
 | `game-feel` | Game juice: hit-stop, screen shake, easing, feedback timing | independently authored |
 | `free-ui-resources` | Offline-first UI component resources (vendored MIT components in `vendor/componentry/`) | independently authored |
 | `design-reference-extraction` | Extract DESIGN.md contracts from references; imitation (copy-study) training; audit AI-look anti-patterns | independently authored |
-| `motion-ui-components` | Animated UI/text patterns: split-text, shine, spotlight, marquee, magnetic, border beam (zero-dependency) | independently authored |
+| `motion-ui-components` | Animated UI/text patterns: split-text, shine, spotlight, marquee, magnetic, border beam, aurora, text-generate, moving border, 3D tilt, lamp glow, dock/bento (zero-dependency) | independently authored |
 | `programmatic-video-numbers` | 15 number-presentation techniques for Remotion-style video + Whisper subtitle note | independently authored |
 
 **Optional archived originals** in `vendor/` (NOT auto-loaded as skills):
@@ -72,7 +72,9 @@ After syncing, verify loading by asking Copilot:
 "programmatic-video-numbers 裡 count-up 的 easing 與 duration 建議是什麼？"
 (easeOutExpo, 0.8–1.2s) and
 "design-reference-extraction 的臨摹訓練法六步驟是什麼？"
-(看 → 拆 → 臨摹復刻 → 對照差異 → 抽成感覺/參數 → 原創套用).
+(看 → 拆 → 臨摹復刻 → 對照差異 → 抽成感覺/參數 → 原創套用) and
+"motion-ui-components 裡 3D card tilt 的最大傾角與 aurora 背景透明度上限是多少？"
+(tilt ≤8deg, aurora ≤0.35, brand colors only, no purple-pink).
 Skill count after sync: **18**.
 
 ## License & attribution
