@@ -31,7 +31,7 @@ A curated, **deduplicated set of 20 active Agent Skills** for VS Code GitHub Cop
 | `design-reference-extraction` | Extract DESIGN.md contracts from references; imitation (copy-study) training; audit AI-look anti-patterns | independently authored |
 | `motion-ui-components` | Animated UI/text patterns: split-text, shine, spotlight, marquee, magnetic, border beam, aurora, text-generate, moving border, 3D tilt, lamp glow, dock/bento (zero-dependency) | independently authored |
 | `programmatic-video-numbers` | 15 number-presentation techniques for Remotion-style video + Whisper subtitle note | independently authored |
-| `ai-video-director` | AI short-video directing: storyboard, character identity locking, real box-art rule, tool/cost gates, voice/subtitles | independently authored |
+| `ai-video-director` | AI short-video directing: storyboard, character identity locking, real box-art rule, tool/cost gates, voice/subtitles, subtitle motion & text-exit vocabulary | independently authored |
 | `ponytail` | Lazy senior dev mode: YAGNI ladder, smallest complete change, review/audit modes; game-feel polish exempt from cuts | DietrichGebert (MIT, vendored) |
 
 **Optional archived originals** in `vendor/` (NOT auto-loaded as skills):
