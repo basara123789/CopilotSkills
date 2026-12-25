@@ -1,6 +1,6 @@
 ---
 name: motion-ui-components
-description: Build polished animated UI/text components (split-text reveal, blur-in, shine sweep, marquee, magnetic hover, spotlight card, number ticker, border beam, aurora backdrop, text-generate effect, moving border, 3D card tilt, lamp glow, dock magnification, bento hover) with original copy-pasteable React + CSS patterns that work offline, without fetching component libraries. Use when a page or panel needs high-end motion micro-interactions, animated headings, or lively cards/buttons, and when deciding whether an external component library is worth adding. Fully offline; library links at the end are provenance only.
+description: Build polished animated UI/text components (split-text reveal, blur-in, shine sweep, marquee, magnetic hover, spotlight card, number ticker, border beam, aurora backdrop, text-generate effect, moving border, 3D card tilt, lamp glow, dock magnification, bento hover, dnd-kit drag-and-drop sortable lists) with original copy-pasteable React + CSS patterns that work offline, without fetching component libraries. Use when a page or panel needs high-end motion micro-interactions, animated headings, or lively cards/buttons, and when deciding whether an external component library is worth adding. Fully offline; library links at the end are provenance only.
 ---
 
 # Motion UI Components (offline)
@@ -20,6 +20,8 @@ React + CSS（或專案已有的 framer-motion / Motion），不引入新依賴�
 - Dario (@dariosolenne) on X, 2026-12-19 — 設計參考網站清單
 - Isk真白 (@iskunzhenbai) on X, 2026-12-19 — 6 個 UI/動效元件庫清單
   （Aceternity UI、Cult UI、Animate UI 等，2026-12-21 補入）
+- 阿零 (@awe0_io) on X, 2026-12-24 — 10 個現成 UI 元件 repo 清單
+  （含 clauderic/dnd-kit，2026-12-25 補入 §14）
 
 ## 0. 先決定要不要加套件
 
@@ -325,7 +327,152 @@ Bento hover：bento 格子 hover 時 = spotlight（§4）+ 內容微移
 全開會吵。格子大小先用內容重要性分級，不要全部等大
 （等大卡片牆是 AI 味，見 design-reference-extraction）。
 
-## 14. 無障礙與效能底線
+## 14. Pattern：拖曳排序（dnd-kit）
+
+清單拖曳排序（專案進度拖曳、清單重排、看板欄內排序）不要自己
+手刻 pointer 事件：捲動容器、觸控、鍵盤無障礙、放下動畫全是坑。
+dnd-kit（clauderic/dnd-kit，MIT）是目前 React 拖曳的事實標準，
+本節給原創使用 pattern 與可貼上的 sortable list 範例。
+
+### 離線 caveat（先講清楚）
+
+dnd-kit 是 npm 套件，**不會跟著本 repo 的 ZIP 進內網**。
+內網要用，先在外網把套件備好再帶進去，二選一：
+
+1. 外網專案 `npm install` 後，把 `node_modules/@dnd-kit/*`
+   連同其依賴（`@dnd-kit/accessibility` 等）整包放進 GitHub，
+   內網下載 ZIP 鏡像覆蓋。
+2. 外網 `npm pack @dnd-kit/core @dnd-kit/sortable
+   @dnd-kit/utilities @dnd-kit/modifiers` 產出 tarball，
+   放進 repo，內網 `npm install ./vendor/*.tgz` 離線安裝。
+
+沒備套件時不要硬上：退回「上移/下移按鈕」或 HTML5 原生
+drag-and-drop（桌機可用、觸控不支援），並在交付時明說。
+
+### 套件與基本骨架
+
+```bash
+npm install @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities
+npm install @dnd-kit/modifiers   # 需要軸向限制時才裝
+```
+
+四個角色分清楚：
+
+- `DndContext`：最外層，管 sensors、碰撞偵測、`onDragEnd`。
+- `SortableContext`：包住清單，給 `items`（id 陣列）與 strategy。
+- `useSortable({id})`：每列的 hook，給 listeners/attributes/
+  transform/transition/isDragging。
+- `DragOverlay`：拖曳中的浮動副本，讓原列留空位、視覺最順。
+
+Sensors 預設要調：`PointerSensor` 加
+`activationConstraint: {distance: 6}`，不然列上的按鈕/連結
+點擊會被拖曳吃掉；`KeyboardSensor` 配
+`sortableKeyboardCoordinates` 給鍵盤使用者（空白鍵拿起、
+方向鍵移動、空白鍵放下）。
+
+Strategy 選型：直式清單 `verticalListSortingStrategy`、
+橫式 `horizontalListSortingStrategy`、格狀
+`rectSortingStrategy`。只准直式移動再加 modifier
+`restrictToVerticalAxis`（`@dnd-kit/modifiers`），
+限制在父容器內用 `restrictToParentElement`。
+
+### 可貼上範例：直式 sortable list（原創）
+
+```tsx
+import {useState} from 'react';
+import {
+  DndContext, DragOverlay, PointerSensor, KeyboardSensor,
+  useSensor, useSensors, closestCenter,
+  type DragEndEvent, type DragStartEvent,
+} from '@dnd-kit/core';
+import {
+  SortableContext, useSortable, arrayMove,
+  verticalListSortingStrategy, sortableKeyboardCoordinates,
+} from '@dnd-kit/sortable';
+import {CSS} from '@dnd-kit/utilities';
+import {restrictToVerticalAxis} from '@dnd-kit/modifiers';
+
+type Item = {id: string; label: string};
+
+function Row({item}: {item: Item}) {
+  const {attributes, listeners, setNodeRef, transform, transition, isDragging}
+    = useSortable({id: item.id});
+  return (
+    <li ref={setNodeRef} {...attributes} {...listeners}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+        opacity: isDragging ? 0.4 : 1,   // 原位留半透明空位
+        touchAction: 'none',              // 觸控拖曳不被捲動搶走
+        cursor: 'grab',
+      }}>
+      {item.label}
+    </li>
+  );
+}
+
+export function SortableList({initial}: {initial: Item[]}) {
+  const [items, setItems] = useState(initial);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const sensors = useSensors(
+    useSensor(PointerSensor, {activationConstraint: {distance: 6}}),
+    useSensor(KeyboardSensor, {coordinateGetter: sortableKeyboardCoordinates}),
+  );
+  const active = items.find(i => i.id === activeId);
+
+  function onDragEnd(e: DragEndEvent) {
+    setActiveId(null);
+    const {active, over} = e;
+    if (!over || active.id === over.id) return;
+    setItems(prev => arrayMove(
+      prev,
+      prev.findIndex(i => i.id === active.id),
+      prev.findIndex(i => i.id === over.id),
+    ));
+    // TODO: 在這裡把新順序存回後端/localStorage
+  }
+
+  return (
+    <DndContext sensors={sensors} collisionDetection={closestCenter}
+      modifiers={[restrictToVerticalAxis]}
+      onDragStart={(e: DragStartEvent) => setActiveId(String(e.active.id))}
+      onDragEnd={onDragEnd} onDragCancel={() => setActiveId(null)}>
+      <SortableContext items={items.map(i => i.id)}
+        strategy={verticalListSortingStrategy}>
+        <ul>{items.map(i => <Row key={i.id} item={i} />)}</ul>
+      </SortableContext>
+      <DragOverlay>
+        {active ? <div className="drag-ghost">{active.label}</div> : null}
+      </DragOverlay>
+    </DndContext>
+  );
+}
+```
+
+### 手感與常見坑
+
+- **id 必須穩定**：用資料本身的 id，不要用陣列 index，
+  重排後 index 會讓動畫與狀態全錯位。
+- **整列可拖 vs 拖曳把手**：列上有按鈕/輸入框時，
+  把 `listeners` 只綁在把手元素上，其餘區域保持可點。
+- **捲動容器**：清單在可捲動區塊內時 dnd-kit 會自動捲動；
+  列元素記得 `touchAction: 'none'`，不然手機一拖就捲頁。
+- **SSR/hydration**：Next.js 等 SSR 環境把拖曳清單放
+  client component（`'use client'`），避免 id 不一致的
+  hydration 警告（dnd-kit 內部 id 需 `useId` 穩定化時傳
+  `id` 給 `DndContext`）。
+- **放下動畫**：`transition` 用 hook 給的預設即可；
+  自訂時長保持 200–250ms，太久會覺得黏。
+- **多欄看板**：每欄一個 `SortableContext`、共用一個
+  `DndContext`，`onDragOver` 處理跨欄搬移、`onDragEnd`
+  處理欄內排序；碰撞偵測改 `closestCorners`。
+- **reduced-motion**：拖曳位移是功能不是裝飾，不必關；
+  但放下/讓位動畫在 `prefers-reduced-motion` 時應縮短或取消。
+- 驗收：滑鼠拖、觸控拖、鍵盤拿起/移動/放下、
+  拖到清單外取消、重排後重新整理順序還在（有存檔的話）。
+
+
+## 15. 無障礙與效能底線
 
 - 每個動效都要有 `prefers-reduced-motion` 退路（直接顯示終態）。
 - 只動 `transform` / `opacity` / `filter`，不要動 width/height/top。
@@ -333,7 +480,7 @@ Bento hover：bento 格子 hover 時 = spotlight（§4）+ 內容微移
 - 進場動畫只播一次（IntersectionObserver 觸發後 unobserve），
   不要捲回去又重播。
 
-## 15. 驗收 checklist
+## 16. 驗收 checklist
 
 - [ ] 一個畫面主角動效 ≤2 種，其餘安靜。
 - [ ] 所有動效有 reduced-motion 退路。
@@ -345,7 +492,7 @@ Bento hover：bento 格子 hover 時 = spotlight（§4）+ 內容微移
 - [ ] Moving border 同畫面 ≤1 個；tilt 最大傾角 ≤8deg。
 - [ ] Dock 放大不推移版面、不當主導覽用。
 
-## 16. Provenance 與授權（external only）
+## 17. Provenance 與授權（external only）
 
 以下函式庫啟發了本 skill 的 pattern 選型，連結僅供出處與外網瀏覽，
 內網不可達，也不要把其元件碼複製進 repo：
@@ -370,6 +517,10 @@ Bento hover：bento 格子 hover 時 = spotlight（§4）+ 內容微移
   元件庫導航與版式靈感站，僅作出處與外網瀏覽參考（provenance
   only），截圖/素材不複製進 repo；找靈感後用
   design-reference-extraction 的臨摹訓練法抽參數。
+- clauderic/dnd-kit — MIT（2026-12-25 查核 LICENSE，
+  Copyright Claudéric Demers）；可合法 vendor，但交付形態是
+  npm 套件，內網需先備 tarball/node_modules（見 §14 caveat），
+  本 skill 只收原創使用 pattern，不 vendor 原始碼樹。
 - GSAP / Motion / anime.js / Lottie — 已由 MotionReference 與
   free-ui-resources 覆蓋，不重複收錄。
 
