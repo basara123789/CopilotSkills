@@ -1,6 +1,6 @@
 # CopilotSkills — Offline-first VS Code GitHub Copilot Agent Skills
 
-A curated, **deduplicated set of 20 active Agent Skills** for VS Code GitHub Copilot. All active `SKILL.md` files and their linked local Markdown references are stored under `.github/skills/` for local discovery.
+A curated, **deduplicated set of 21 active Agent Skills** for VS Code GitHub Copilot. All active `SKILL.md` files and their linked local Markdown references are stored under `.github/skills/` for local discovery.
 
 ## GoodUI Free integration
 
@@ -32,6 +32,7 @@ A curated, **deduplicated set of 20 active Agent Skills** for VS Code GitHub Cop
 | `motion-ui-components` | Animated UI/text patterns: split-text, shine, spotlight, marquee, magnetic, border beam, aurora, text-generate, moving border, 3D tilt, lamp glow, dock/bento (zero-dependency) + dnd-kit drag-and-drop sortable patterns (MIT, npm packages must be pre-fetched for intranet) | independently authored |
 | `programmatic-video-numbers` | 15 number-presentation techniques for Remotion-style video + Whisper subtitle note | independently authored |
 | `ai-video-director` | AI short-video directing: storyboard, character identity locking, real box-art rule, tool/cost gates, voice/subtitles, subtitle motion & text-exit vocabulary | independently authored |
+| `quant-research-patterns` | Paper-trading research discipline: backtest hygiene, multi-role research desk, intel filtering (research only, no live orders) | independently authored |
 | `ponytail` | Lazy senior dev mode: YAGNI ladder, smallest complete change, review/audit modes; game-feel polish exempt from cuts | DietrichGebert (MIT, vendored) |
 
 **Optional archived originals** in `vendor/` (NOT auto-loaded as skills):
@@ -40,7 +41,7 @@ A curated, **deduplicated set of 20 active Agent Skills** for VS Code GitHub Cop
 
 ## Use in VS Code
 
-Open this repository in VS Code and select GitHub Copilot **Agent** mode. It can discover the 20 skills from `.github/skills/`.
+Open this repository in VS Code and select GitHub Copilot **Agent** mode. It can discover the 21 skills from `.github/skills/`.
 
 For **another project**, copy the desired skill directory (including its `references/` directory, if any) into that project's `.github/skills/`. A separate repository is **not automatically available** to a different workspace.
 
@@ -54,7 +55,7 @@ These are locally stored instructions and examples. GitHub Copilot **model infer
 ## Structure
 
 ```text
-.github/skills/               # 20 active, distinct Skills
+.github/skills/               # 21 active, distinct Skills
   performance-optimization/references/optimization-patterns.md
   security-and-hardening/references/hardening-patterns.md
   python-testing-patterns/references/advanced-patterns.md
@@ -84,7 +85,7 @@ no official box art; 宸希 shoulder-length short hair, decided 2026-12-21). and
 (need to exist → already in codebase → stdlib/platform → installed
 dependency → one line → minimum code; hit-stop/squash/easing feel polish
 is a requirement, never cut, lite level for game work).
-Skill count after sync: **20**.
+Skill count after sync: **21**.
 
 ## License & attribution
 

@@ -380,3 +380,21 @@ MPL-2.0 的 satori 若要 vendor 須保留其授權與原始碼可用性，預�
 正確答案：生圖模型畫字必糊必錯字，一律程式排版渲染；批量固定版型用
 Satori（HTML/CSS→SVG/PNG）路線，npm 套件不隨 ZIP 進內網，離線替代是
 Canvas 手繪或外網預烤模板。
+
+## 12. 外網參考：AI Pose Gallery 姿勢／服裝圖庫（external only）
+
+- AI Pose Gallery（ai-pose-gallery.anhao.app，@shimis_88 介紹，
+  2026-12-28 收錄）：宣稱 14,022 張人物姿勢與服飾參考圖，
+  供生圖時挑姿勢、換服裝、定場景構圖，減少 prompt 猜姿勢。
+- MCP 接法（外網）：把 MCP server 指向
+  ai-pose-gallery.anhao.app/mcp，讓 agent 自行挑姿勢/服裝生成；
+  一句話指令即可要求多組不同姿勢、場景、服裝。
+- 內網不可連：MCP 與圖庫網站皆為外部服務，內網離線部署
+  用不了；要在外網先挑好參考圖、帶檔案進來，不要把圖庫
+  內容 vendor 進 repo。
+- 授權未查證：GitHub anhao/ai-pose-gallery 於 2026-12-28
+  查核為空 repo、無 LICENSE，使用前查網站條款，
+  商用與再散布條件確認前只作個人參考。
+- 用法提醒：姿勢參考只借構圖，臉與身分仍照 §3 身分鎖定
+  （四月窄臉、宸希肩上短髮定版圖），不要讓圖庫人物臉
+  蓋掉角色定版。

@@ -44,6 +44,18 @@ directly through GitHub (MIT). Avoid its GSAP-based components
   (scrolltide/ai-studio-skill, scrolltide/components-skill; instructions
   MIT) can be cloned through GitHub if policy allows.
 - 21st.dev — community UI component library, browse/copy for free.
+- motionin.design — motion/animation inspiration gallery
+  (external only, added 2026-12-28 from @edosan_ai roundup).
+- cta.gallery — call-to-action button/copy gallery; useful when a
+  landing page's CTA wording/layout is the weak point (external only).
+- shotreel.app — screenshot beautification tool for presentation
+  shots (external only; check terms before commercial use).
+- icons.koro-design.com — 8,000+ free SVG icons, customizable
+  animation/color/stroke-width/corner radius, no registration,
+  copy-paste code into HTML/Figma/Illustrator (external only,
+  @korodesign). License/terms could not be verified 2026-12-28 —
+  check the site's terms before commercial use or redistribution;
+  do not vendor the icon set into this repo.
 - CodePen Collections — codepen.io/collection, finished demos; check
   each pen's license before reuse.
 
