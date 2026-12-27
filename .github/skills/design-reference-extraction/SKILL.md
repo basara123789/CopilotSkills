@@ -350,3 +350,94 @@ prompts, code, shaders, screenshots, or design files here or into projects.
 If a future resource's license clearly permits redistribution (e.g. MIT),
 vendor it with its license file beside it, following the pattern in
 vendor/componentry. When in doubt, keep it external-only.
+
+## 8. Pre-delivery critique: review your own output before shipping
+
+Extracting a spec (sections 2–3) prevents generic output; this section is
+the second pass — critiquing the finished page the way a design reviewer
+would, before the user sees it. Run it as a separate pass with fresh eyes:
+screenshot the result, then score each item pass/fix. Do not grade from the
+code you just wrote; grade what is on screen.
+
+### 8.1 Critique checklist (fix anything that fails)
+
+- **Hierarchy in 3 seconds** — squint test: can you name the one primary
+  element, the secondary, and the action? If everything shouts, nothing does.
+- **Type scale discipline** — count distinct font sizes/weights on screen.
+  More than ~5 sizes or 3 weights usually means drift from the contract.
+- **Spacing rhythm** — gaps should come from the spacing scale in DESIGN.md,
+  not ad-hoc values. Check section padding varies with emphasis.
+- **Color budget** — accent color appears where the contract says and
+  nowhere else; count accent uses per viewport (rule of thumb: ≤3).
+- **Radius/shadow hierarchy** — corners and elevation differ by component
+  rank (section 1 anti-patterns); identical radius everywhere = fail.
+- **Alignment audit** — left edges line up on a grid; stray 2–4px offsets
+  are the most common "something feels off" cause.
+- **Empty/loading/error states** — designed, not default browser text.
+- **Anti-pattern sweep** — re-run section 1's list against the screenshot;
+  5+ hits means it still reads as AI-made, go back to the contract.
+
+### 8.2 Brand-consistency check
+
+- Every screen uses the same tokens (color, type, radius, spacing) — grep
+  the code for hard-coded hex/px values that bypass the token file.
+- Voice: headings, buttons, and empty states sound like one author; no
+  lorem-ipsum tone, no generic "Welcome to our platform" copy.
+- Imagery: one illustration/photo style across the page; mixed stock styles
+  break brand faster than any color mistake.
+- The logo/wordmark treatment is identical everywhere (size, clear space,
+  never recolored ad hoc).
+
+### 8.3 Motion polish checkpoints
+
+- Every animation has a job (feedback, orientation, emphasis); decorative
+  motion that repeats forever gets cut or calmed.
+- Durations cluster in a small set (e.g. 150/250/400ms) with one easing
+  family; random durations feel broken even when each looks fine alone.
+- Entrances stagger by 20–50ms, exits are faster than entrances.
+- Hover/press states respond within ~100ms; nothing waits for animation
+  end before accepting the next input.
+- `prefers-reduced-motion` is honored; layout never shifts because of motion.
+
+Provenance: distilled originally from the design-skill roundup by
+@JasperDai999 on X, 2026-12-26 (impeccable-style critique/audit,
+hallmark-style brand consistency, emilkowalski-style motion polish).
+Licenses checked 2026-12-27 in each repo: pbakaus/impeccable Apache-2.0,
+Nutlope/hallmark MIT, emilkowalski/skills MIT, Leonxlnx/taste-skill MIT,
+Dammyjay93/interface-design MIT, zanwei/design-dna MIT. Nothing is
+vendored or copied; this checklist is original wording. The remaining
+items from that roundup (anthropic-frontend-design, apple-hig-skills,
+ux-design-skill) were not license-verified here — treat as external-only
+reference, do not copy their text into this repo.
+
+## 9. Art-style prompt taxonomy (for image generation and game art)
+
+"Draw it cuter / more premium" fails the same way vague UI prompts do.
+Specify style on independent axes instead; changing one axis at a time is
+also how you diagnose why a generation looks wrong.
+
+| Axis | Examples (pick one per axis) |
+|---|---|
+| Medium | watercolor, gouache, pixel art, voxel, embroidery, ASCII, ink, cel shading, soft 3D render |
+| Line | no outline / thin uniform / thick tapered / sketchy double-line |
+| Color | pastel low-saturation, candy saturated, muted earthy, monochrome + one accent |
+| Era / genre | 90s anime, picture-book, retro game sprite, editorial illustration |
+| Rendering depth | flat, soft shadow, layered parallax depth, slight top-down with thickness |
+| Texture | paper grain, halftone dots, clean vector, felt/fabric |
+
+Rules:
+- Write the style block once, reuse verbatim across a set (same discipline
+  as the identity-lock block in ai-video-director); vary only subject/pose.
+- For an existing IP or mascot, axes describe rendering only — species,
+  eyes, and silhouette come from reference images, never from style words.
+- Diagnose drift by axis: "too flat" = rendering depth, "too candy" =
+  color saturation, "too vector" = texture + line. Fix one axis per retry.
+- Keep a small local style table per project (axis → chosen value →
+  example image) so the next session reproduces the look offline.
+
+External-only generators from the source roundup (@awe0_io on X,
+2026-12-27; licenses not verified, do not vendor): anima-style-system
+(style table), gpt-image-style-prompts (text-to-image style prompts),
+image2-sketch / illustration-sketch (sketch conversion), pixel-art-maker,
+voxel-art-maker, embroidery-style-maker, ascii-art-generator. Use them
+outside work for exploration; bring back only the axis values you chose.
