@@ -398,3 +398,30 @@ Canvas 手繪或外網預烤模板。
 - 用法提醒：姿勢參考只借構圖，臉與身分仍照 §3 身分鎖定
   （四月窄臉、宸希肩上短髮定版圖），不要讓圖庫人物臉
   蓋掉角色定版。
+
+
+## 13. Document/voice/animation tooling increments (2026-12-30)
+
+Provenance: おかぴ (@okapi_fukugyo) X roundup 2026-12-30 of GitHub
+repos for Muse. Original wording; tools are external references,
+not vendored, and most need network/package installation outside
+the intranet.
+
+- MarkItDown — convert PDF/Office/HTML documents to Markdown for
+  feeding scripts, rulebooks, and briefs to an agent. Useful before
+  storyboard/script work; check output tables and reading order.
+- Whisper — speech-to-text for subtitle timing (already referenced
+  in §6); prefer local models for unpublished audio.
+- Piper — local text-to-speech for draft narration. Licence was
+  not verified on 2026-12-30 and GPL terms were flagged in the
+  roundup; confirm licence and voice-model terms before any
+  commercial or redistributed use.
+- Manim — programmatic math/diagram animation; good for explainer
+  inserts (scoring, probability, rules diagrams), not character
+  acting. Render outside the intranet unless packages are approved.
+- hyperframes — AI video-editing tooling to evaluate for rough-cut
+  automation; verify licence, export quality, and whether it
+  preserves identity-locked assets before adopting.
+- Remotion licensing warning: companies with 4+ people may need a
+  paid Remotion licence. Confirm current terms before company or
+  commercial rendering; personal/small-team use differs.

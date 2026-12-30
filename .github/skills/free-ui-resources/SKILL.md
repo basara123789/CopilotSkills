@@ -68,3 +68,31 @@ directly through GitHub (MIT). Avoid its GSAP-based components
   → 21st.dev / CodePen.
 - Before shipping: verify current license/terms, trim unused code, and
   test performance and reduced-motion behavior.
+
+## External design references (added 2026-12-30, external only)
+
+Provenance: Diko (@Diko6677) X roundup 2026-12-29 and Himanshu
+Hingorani (@himanshubuildss) X post 2026-12-29. Original wording;
+nothing below is vendored. Link availability was disputed in replies
+to the Diko post and licences were not verified on 2026-12-30 —
+verify each link and licence before use, and do not redistribute
+assets from these sources into this repo.
+
+- Fonts to evaluate outside the intranet: Maple Mono (monospace with
+  CJK-friendly feel), Mona Sans, Departure Mono. Check each font's
+  licence and CJK coverage before shipping; intranet use needs the
+  font files brought in through an approved route.
+- Colour systems: Flexoki (warm, paper-like palette) and Spectral.js
+  (spectral colour mixing) as starting points when a palette feels
+  generic; record chosen tokens in the project design contract
+  instead of depending on the site at runtime.
+- Icons/emoji/patterns: Fluent Emoji, Morphicons, Pattern Craft.
+  Treat as reference/inspiration only until licence terms for
+  commercial use and redistribution are confirmed.
+- navbar.gallery — navigation-bar inspiration gallery (external
+  only). Use for layout patterns, not copied code.
+- styles.refero.design — real-product design-style references
+  (external only). Extract principles (spacing, type scale, colour
+  roles) rather than copying brand assets.
+- scrolltide.co and cta.gallery are already listed above; do not
+  duplicate them.
