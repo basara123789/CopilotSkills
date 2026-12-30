@@ -425,3 +425,26 @@ the intranet.
 - Remotion licensing warning: companies with 4+ people may need a
   paid Remotion licence. Confirm current terms before company or
   commercial rendering; personal/small-team use differs.
+
+## 14. Reference-video frame analysis increment (2026-12-31)
+
+Provenance: 阿阳 (@2363yzzy) X post 2026-12-30 introducing an
+open-source video-production skill pack. Original wording;
+nothing vendored. Author claims (662 bundled skills, zero
+dependency, up to ~99% 2D-anime recreation fidelity) are
+unverified marketing figures — do not repeat them as fact.
+Licence not verified on 2026-12-31; external only until checked.
+
+- Workflow worth borrowing: feed a reference video, extract
+  frames, and analyse composition, camera movement, character
+  action, and transitions shot by shot before writing prompts.
+- Output shape: bilingual (Chinese/English) generation prompts
+  plus a storyboard report per shot, so a human can review the
+  breakdown before spending generation credits.
+- Apply identity rules first: frame analysis borrows camera and
+  staging only; faces and identity still follow §3 locks, and
+  board-game box art in frame must be real art composited after
+  generation, never AI-invented.
+- Verify before adopting: actual licence, model/API costs,
+  whether "zero dependency" holds on Windows, and output quality
+  on a short clip before trusting any fidelity claim.

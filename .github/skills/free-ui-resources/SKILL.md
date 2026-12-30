@@ -96,3 +96,29 @@ assets from these sources into this repo.
   roles) rather than copying brand assets.
 - scrolltide.co and cta.gallery are already listed above; do not
   duplicate them.
+
+## External design libraries (added 2026-12-31, external only)
+
+Provenance: Midudu (@Miduowa) X post 2026-12-30 roundup of
+open-source design libraries. Original wording; nothing vendored.
+Licences not verified on 2026-12-31 — verify each licence and
+package availability before use; external only, not reachable
+from the intranet, and npm packages do not travel with this repo.
+
+- Taste Skill — design-taste guidance for agents, aimed at
+  avoiding generic template-looking output. Use as a checklist
+  source outside the intranet; extract principles into the
+  project design contract rather than depending on it at runtime.
+- Chroma.js — colour manipulation library; derive a full palette
+  (tints, shades, contrast pairs) from one seed colour instead of
+  hand-picking unrelated hues. Record final tokens in the design
+  contract; intranet use needs the package via approved registry.
+- Paper Shaders — liquid/gradient shader effects for hero
+  backgrounds. Treat as external inspiration; check performance
+  cost and licence before shipping, and provide a static fallback.
+- Emil Design Engineering — micro-interaction craft references
+  (hover, press, transition timing). Borrow timing/easing
+  principles; do not copy assets without licence confirmation.
+- Motion — spring-based animation library. Prefer transform/
+  opacity springs over layout animation; verify bundle size and
+  intranet package availability before adopting.

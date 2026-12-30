@@ -338,3 +338,31 @@ After building UI:
 - [ ] Follows the project's design system (spacing, colors, typography)
 - [ ] The rendered result passes a final UI-specific finish-gate review
 - [ ] No accessibility warnings in dev tools or axe-core
+
+## De-AI-look finishing pass (added 2026-12-31)
+
+Provenance: half (@halfxai) X post 2026-12-30 roundup of
+open-source skills for Muse, including a four-step UI
+finishing method and an awesome-design-for-agents index.
+Original wording; licences not verified on 2026-12-31, external
+only for the linked resources.
+
+Run these four passes, in order, before calling a UI done:
+
+1. Spacing — one spacing scale everywhere; align edges to a grid,
+   give groups more air than items inside a group, remove
+   arbitrary pixel values.
+2. Visual noise — cut decorative gradients, shadow soup, and
+   uniform large radius; keep one accent colour role and let
+   hierarchy come from size/weight, not boxes inside boxes.
+3. Icons and charts — one icon set, consistent stroke width;
+   charts get real labels, units, and empty/loading states
+   instead of placeholder-looking defaults.
+4. Type and copy — real product copy, no lorem or canned
+   marketing lines; type scale with clear steps, line length
+   kept readable, numbers tabular where compared.
+
+External reference: awesome-design-for-agents (index of UI/motion
+inspiration, design skills, and tools; counts are author claims,
+unverified). Browse outside the intranet for principles, then
+record chosen tokens in the project design contract.
